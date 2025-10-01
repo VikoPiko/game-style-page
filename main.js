@@ -125,15 +125,26 @@ import {
   });
   window.addEventListener("keyup", (e) => (keys[e.code] = false));
 
+  const speed = 4;
+
   app.ticker.add(() => {
-    if (keys["ArrowRight"]) player.x += 4;
-    if (keys["ArrowLeft"]) player.x -= 4;
-    if (keys["ArrowUp"]) player.y -= 4;
-    if (keys["ArrowDown"]) player.y += 4;
+    let dx = 0;
+    let dy = 0;
+
+    if (keys["ArrowRight"]) dx += 1;
+    if (keys["ArrowLeft"]) dx -= 1;
+    if (keys["ArrowUp"]) dy -= 1;
+    if (keys["ArrowDown"]) dy += 1;
+    const len = Math.hypot(dx, dy);
+    if (len > 0) {
+      dx = (dx / len) * speed;
+      dy = (dy / len) * speed;
+    }
+    player.x += dx;
+    player.y += dy;
   });
 
   const playerTextContainer = new Container();
-
   worldContainer.addChild(playerTextContainer);
 
   const textBox = new Text({
@@ -147,5 +158,36 @@ import {
     y: player.y - 32,
   });
 
+  const messageBox = new Graphics();
+  playerTextContainer.addChild(messageBox);
   playerTextContainer.addChild(textBox);
+
+  function updateSpeechBubble() {
+    const padding = 6;
+    const boxWidth = textBox.width + padding * 2;
+    const boxHeight = textBox.height + padding * 2;
+
+    messageBox.clear();
+
+    messageBox.fill(0xffffff);
+
+    const pointerSize = 8;
+    messageBox.fill(0xffffff);
+    messageBox.moveTo(boxWidth / 2 - pointerSize, boxHeight);
+    messageBox.lineTo(boxWidth / 2 + pointerSize, boxHeight);
+    messageBox.lineTo(boxWidth / 2, boxHeight + pointerSize);
+    messageBox.closePath();
+    messageBox.stroke({ color: 0x000000, width: 2 });
+    messageBox.moveTo(boxWidth / 2 - pointerSize, boxHeight);
+    messageBox.lineTo(boxWidth / 2, boxHeight + pointerSize);
+    messageBox.lineTo(boxWidth / 2 + pointerSize, boxHeight);
+
+    playerTextContainer.x = player.x - boxWidth / 2;
+    playerTextContainer.y = player.y - player.height - boxHeight - 10;
+
+    textBox.x = padding;
+    textBox.y = padding;
+  }
+
+  app.ticker.add(updateSpeechBubble);
 })();
