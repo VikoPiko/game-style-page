@@ -4,8 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body style="margin: 0; padding: 0">
+    <div class="grid">
+      <label for="slider">Grid Size</label>
+      <input
+        type="range"
+        name="slider"
+        id="slider"
+        min="6"
+        max="40"
+        value="16"
+      />
+      <div class="grid">
+        <label>X Control</label>
+        <input type="range" id="sliderX" min="0" max="50" value="10" />
+        <label>Y Control</label>
+        <input type="range" id="sliderY" min="0" max="50" value="10" />
+      </div>
+      <div>
+        <select id="functionSelect">
+          <option value="sine">Sine Wave</option>
+          <option value="bell">Bell Curve</option>
+          <option value="wave2D">2D Wave</option>
+        </select>
+      </div>
+      <label>
+        <input type="checkbox" id="animatedCheckbox" checked />
+        Animated (Tanks perfomance, not optimized yet!!)
+      </label>
+    </div>
+
     <script type="module" src="./main.js"></script>
   </body>
 </html>

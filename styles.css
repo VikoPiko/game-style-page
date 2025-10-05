@@ -1,0 +1,7 @@
+.grid {
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+}
